@@ -15,7 +15,7 @@ Built with **Next.js (App Router)**, **Tailwind CSS**, and **Framer Motion**.
 | Animation   | Framer Motion                          |
 | Icons       | lucide-react                           |
 | Fonts       | Inter + JetBrains Mono (`next/font`)   |
-| Deployment  | Vercel (zero-config)                   |
+| Deployment  | GitHub Pages (static export + Actions) |
 
 ## Project Structure
 
@@ -52,37 +52,53 @@ npm install
 npm run dev
 # open http://localhost:3000
 
-# 3. Production build (run this before deploying to catch errors)
+# 3. Production build — outputs a static site to ./out
 npm run build
-npm run start
+
+# 4. (optional) preview the exported static site locally
+npx serve out
 ```
 
-## Deploy to Vercel
+## Deploy to GitHub Pages
 
-This project is zero-config for Vercel. Pick one path:
+The project is configured for **static export** (`output: "export"` in
+`next.config.js`) and ships a GitHub Actions workflow
+(`.github/workflows/deploy.yml`) that builds and publishes on every push to
+`main` — no Vercel, no servers.
 
-### Option A — Vercel CLI (fastest)
+### One-time setup
+
+1. Create the repo and push (run from this folder):
+
+   ```bash
+   gh repo create nacefmoula.github.io --public --source=. --remote=origin --push
+   ```
+
+   > The repo **must** be named `nacefmoula.github.io` for the site to serve
+   > at the clean root URL `https://nacefmoula.github.io/`. For any other repo
+   > name, set `basePath: "/<repo-name>"` in `next.config.js`.
+
+2. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub
+   Actions**.
+
+3. That's it. The workflow runs automatically; watch it under the **Actions**
+   tab. First deploy takes ~2 min, then the site is live at
+   **https://nacefmoula.github.io/**.
+
+### Updating the site
 
 ```bash
-npm i -g vercel        # install the CLI once
-vercel                 # preview deployment (follow the prompts)
-vercel --prod          # promote to production
-```
-
-### Option B — GitHub + Vercel Dashboard (recommended for auto-deploys)
-
-```bash
-git init
 git add .
-git commit -m "Initial portfolio"
-git branch -M main
-git remote add origin https://github.com/nacefmoula/portfolio.git
-git push -u origin main
+git commit -m "Update content"
+git push
 ```
 
-Then go to **[vercel.com/new](https://vercel.com/new)**, import the
-`portfolio` repository, and click **Deploy**. Vercel auto-detects Next.js — no
-settings needed. Every push to `main` redeploys automatically.
+Every push to `main` rebuilds and redeploys automatically.
+
+### Custom domain (optional, GitHub Pro)
+
+Add a `CNAME` file in `public/` containing your domain (e.g. `nacefmoula.dev`),
+point the domain's DNS at GitHub Pages, and set it under Settings → Pages.
 
 ## License
 
