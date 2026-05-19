@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo",
+      monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-base text-soft font-sans antialiased;
+    /* Subtle scanline / dotted grid texture for the terminal feel */
+    background-image: radial-gradient(
+      rgba(100, 255, 218, 0.04) 1px,
+      transparent 1px
+    );
+    background-size: 28px 28px;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+
+  /* Slim, terminal-style scrollbar */
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-line rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted;
+  }
+}
+
+@layer components {
+  .pill {
+    @apply inline-flex items-center rounded-full border border-line bg-elevated px-3 py-1
+      font-mono text-xs text-soft transition-all duration-300;
+  }
+
+  .pill:hover {
+    @apply border-accent/60 text-accent;
+    box-shadow: 0 0 14px rgba(100, 255, 218, 0.25);
+  }
+
+  .terminal-card {
+    @apply overflow-hidden rounded-xl border border-line bg-panel/80 backdrop-blur-sm;
+  }
+
+  .glow-accent {
+    text-shadow: 0 0 18px rgba(100, 255, 218, 0.45);
+  }
+}
+
+/* Respect users who prefer no motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
