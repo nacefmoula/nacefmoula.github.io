@@ -104,7 +104,7 @@ export const projects: Project[] = [
     solution:
       "Terminals apply the rules on their own and send their data later. Each sale is signed and chained to the previous one. More than 2,300 automated tests, mutual TLS for terminals and signed releases. The card hardware is simulated; the API, database and certificates are real.",
     stack: [".NET 10", "Angular", "PostgreSQL", "Flutter", "Docker", "Prometheus", "GitHub Actions"],
-    repo: "https://github.com/nacefmoula/janus-rfid-platform",
+    repo: "https://github.com/nacefmoula/janus",
     featured: true,
   },
   {
@@ -113,12 +113,13 @@ export const projects: Project[] = [
     year: "2026",
     image: "convoi.svg",
     description:
-      "One place to run a trucking company: transports, live map, drivers, trucks, delivery notes, quotes and invoices, with an Android app for drivers.",
+      "One place to run a trucking company: transports, live map, drivers, trucks, delivery notes, quotes and invoices, with an Android app for drivers. The public version has no company name and only made-up data.",
     challenge:
       "Give the office a live view of each truck while respecting drivers, who are followed only while on duty and must reach help even without a network.",
     solution:
       "A NestJS API with rights checked on every route, a React website for the office and a Flutter app that keeps its data on the phone and sends it when the network returns. Every change is written to an audit log.",
     stack: ["NestJS", "React", "Flutter", "PostgreSQL", "Prisma", "Docker", "GitHub Actions"],
+    repo: "https://github.com/nacefmoula/convoi",
     featured: true,
   },
   {
