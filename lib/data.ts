@@ -160,7 +160,7 @@ export const projects: Project[] = [
       "systemd / cron",
       "Pytest",
       "Ruff",
-      "LLM (Groq / Anthropic)",
+      "LLM",
     ],
     repo: "https://github.com/nacefmoula/internship-hunter",
   },
