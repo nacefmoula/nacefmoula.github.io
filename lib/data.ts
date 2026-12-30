@@ -1,142 +1,69 @@
 export const profile = {
   name: "Nacef Moula",
   title: "Cloud, DevOps and full-stack development",
-  bio: "Final-year software engineering student at ESPRIT, Tunisia. I am building Janus as my graduation project, and I am open to freelance work.",
+  bio: "I build software that keeps working when things go wrong. Final-year software engineering student at ESPRIT, Tunisia, open to freelance work.",
   email: "nacefmoula@outlook.com",
   phone: "+216 29 899 834",
   github: "https://github.com/nacefmoula",
   linkedin: "https://www.linkedin.com/in/nacef-moula-775041192/",
 };
 
-export interface Project {
-  id: string;
-  name: string;
-  tag: string;
-  summary: string;
-  problem: string;
-  built: string;
-  stack: string[];
-  repo: string;
-  /** Line on the map, then background and text of the panel. */
-  line: string;
-  color: string;
-  ink?: string;
-}
+/** The three stories told in full. The order is the order of the page. */
+export const stories = [
+  { id: "janus", name: "Janus", event: "Networks drop.", color: "#2a63ff" },
+  { id: "convoi", name: "Convoi", event: "People press twice.", color: "#f6b400" },
+  { id: "nomad-lab", name: "Nomad Lab", event: "Machines die.", color: "#00a88f" },
+];
 
-export const projects: Project[] = [
-  {
-    id: "janus",
-    name: "Janus",
-    tag: "Graduation project",
-    summary:
-      "Ticketing for a public transport network: contactless cards, passes, ticket checks and accounting.",
-    problem:
-      "Tickets must be checked even when the network is down, and nobody should be able to change a sale without a trace.",
-    built:
-      "Terminals apply the rules on their own and send their data later. Each sale is signed and chained to the previous one. More than 2,300 automated tests. The card hardware is simulated; the API, database and certificates are real.",
-    stack: [".NET", "Angular", "PostgreSQL", "Flutter", "Docker", "Prometheus"],
-    repo: "https://github.com/nacefmoula/janus",
-    line: "#2A63FF",
-    color: "#1546D8",
-  },
-  {
-    id: "convoi",
-    name: "Convoi",
-    tag: "Built for a trucking company",
-    summary:
-      "One place to run a trucking company: transports, live map, drivers, invoices, and an Android app for the road.",
-    problem:
-      "The office needs to see each truck. Drivers need privacy off duty, and help that arrives even without a network.",
-    built:
-      "Drivers are followed only while on duty. An emergency call is kept on the phone and sent again until the office has it. Six roles, with rights checked on every request. This public version has no company name and only made-up data.",
-    stack: ["NestJS", "React", "Flutter", "PostgreSQL", "Docker", "GitHub Actions"],
-    repo: "https://github.com/nacefmoula/convoi",
-    line: "#F6B400",
-    color: "#FFC52E",
-    ink: "#101B33",
-  },
-  {
-    id: "nomad-lab",
-    name: "Nomad Lab",
-    tag: "Infrastructure",
-    summary:
-      "A private cloud on seven virtual machines, created from code and without any cloud provider.",
-    problem:
-      "Applications, databases, secrets and monitoring on local machines, and all of it must be easy to rebuild.",
-    built:
-      "Terraform creates the machines, Ansible configures them and Nomad runs the applications. Three machines keep control, separate from those that do the work. Vault holds the secrets, and Grafana shows metrics and logs.",
-    stack: ["Nomad", "Consul", "Vault", "Terraform", "Ansible", "Grafana"],
-    repo: "https://github.com/nacefmoula/cloud-platform-nomad-lab",
-    line: "#00A88F",
-    color: "#00756A",
-  },
+export const facts = {
+  janus: [
+    { title: "The phone can decide", text: "It keeps the last list of blocked cards it received, so a stolen card is refused even in a tunnel." },
+    { title: "Nothing is lost, nothing counts twice", text: "Checks wait on the phone and leave when the network returns. Sending one again changes nothing." },
+    { title: "More than 2,300 automated tests", text: "They run on each change, from the business rules to the two Android apps. The card hardware is simulated; the API, database and certificates are real." },
+  ],
+  convoi: [
+    { title: "One number per action", text: "Payments, invoices, breakdowns and expenses work the same way: a second send never creates a second record." },
+    { title: "Drivers keep their privacy", text: "They are followed only while on duty, from the phone that started it, and positions are deleted after 60 days." },
+    { title: "Updates can be undone", text: "The database is saved first. If the new version does not start, the previous one comes back." },
+  ],
+  nomad: [
+    { title: "Rebuilt from code", text: "Terraform creates the seven machines and Ansible configures them. Nothing is set up by hand." },
+    { title: "No password in the code", text: "Vault gives each service its secrets when it starts." },
+    { title: "Watched all the time", text: "Prometheus, Loki and Grafana show what the machines and the applications are doing." },
+  ],
+};
+
+export const others = [
   {
     id: "interviewprep",
     name: "InterviewPrep TN",
     tag: "Team project of five",
-    summary:
-      "Practice for technical interviews: spoken mock interviews, graded quizzes and training paths.",
-    problem:
-      "Seven services and AI workloads, one sign-on for everything, and a student budget.",
-    built:
-      "Seven Spring Boot services and one Python AI service. The deployment is scripted for Kubernetes on OpenStack, with the AI services on Azure. Each change is tested and scanned for secrets and known flaws.",
-    stack: ["Spring Boot", "Angular", "Kafka", "Keycloak", "Kubernetes", "OpenStack"],
+    text: "Practice for technical interviews: spoken mock interviews, graded quizzes and training paths. Seven Spring Boot services and one Python AI service, scripted for Kubernetes on OpenStack.",
     repo: "https://github.com/nacefmoula/interviewprep-tn",
-    line: "#8A4DFF",
-    color: "#6A35D9",
+    color: "#6a35d9",
   },
   {
     id: "takwira",
     name: "Takwira",
     tag: "Internship at 9antra.tn",
-    summary:
-      "Find players, build teams, organize football matches and chat live.",
-    problem:
-      "Take the application from a laptop to the cloud without rebuilding it for each environment.",
-    built:
-      "The same images run locally, on Kubernetes and on Azure. Only the website can be reached from outside; the API and the database stay on a private network.",
-    stack: ["Spring Boot", "Angular", "MongoDB", "WebSocket", "Docker", "Azure"],
+    text: "Find players, build teams, organize football matches and chat live. The same images run on a laptop, on Kubernetes and on Azure, and only the website can be reached from outside.",
     repo: "https://github.com/nacefmoula/takwira-app",
-    line: "#17A34A",
-    color: "#0B7F3C",
+    color: "#0b7f3c",
   },
   {
     id: "internship-hunter",
     name: "Internship Hunter",
     tag: "Command-line tool",
-    summary:
-      "Eight job sources in, one ranked shortlist out, with a draft cover letter.",
-    problem:
-      "The same offer appears everywhere, most offers do not fit, and the sites break without warning.",
-    built:
-      "It removes duplicates and ranks offers against a profile. One broken source never stops the others, and it never applies on its own. 82 tests, all runnable offline.",
-    stack: ["Python", "asyncio", "SQLite", "Pytest"],
+    text: "Eight job sources in, one ranked shortlist out, with a draft cover letter. One broken source never stops the others, and it never applies on its own.",
     repo: "https://github.com/nacefmoula/internship-hunter",
-    line: "#F0522B",
-    color: "#C93A12",
+    color: "#c93a12",
   },
 ];
 
 export const services = [
-  {
-    title: "Build your application",
-    text: "The API, the website and the mobile app, from the first screen to the day it goes live.",
-  },
-  {
-    title: "Automate your delivery",
-    text: "Tests, security checks and releases on every change, and a way back when something goes wrong.",
-  },
-  {
-    title: "Set up your servers",
-    text: "Machines described in code, containers, monitoring, and backups that have been restored for real.",
-  },
-];
-
-export const tools = [
-  { name: "Applications", list: "Spring Boot, NestJS, .NET, Angular, React, Flutter" },
-  { name: "Data", list: "PostgreSQL, MongoDB, Redis, Kafka" },
-  { name: "Infrastructure", list: "Docker, Kubernetes, Nomad, Terraform, Ansible, Vault" },
-  { name: "Cloud and delivery", list: "Azure, OpenStack, GitHub Actions, Prometheus, Grafana" },
+  { title: "Build your application", text: "The API, the website and the mobile app, from the first screen to the day it goes live.", tools: "NestJS, Spring Boot, .NET, React, Angular, Flutter, PostgreSQL" },
+  { title: "Automate your delivery", text: "Tests, security checks and releases on every change, and a way back when something goes wrong.", tools: "GitHub Actions, Docker, Trivy, Gitleaks, CodeQL" },
+  { title: "Set up your servers", text: "Machines described in code, containers, monitoring, and backups that have been restored for real.", tools: "Terraform, Ansible, Nomad, Kubernetes, Vault, Azure, Grafana" },
 ];
 
 export const journey = [
