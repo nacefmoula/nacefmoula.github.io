@@ -16,15 +16,24 @@ export default function Projects() {
         {projects.map((p, i) => (
           <motion.a
             key={p.name}
-            href={p.repo}
-            target="_blank"
-            rel="noreferrer noopener"
+            {...(p.repo && { href: p.repo, target: "_blank", rel: "noreferrer noopener" })}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
             className="group block rounded-lg border border-line bg-elevated/60 p-6 transition-all duration-300 hover:border-accent/50 hover:bg-elevated"
           >
+            {/* The card repeats the text below: hidden from screen readers */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/projects/${p.image}`}
+              alt=""
+              width={410}
+              height={226}
+              loading="lazy"
+              className="mb-5 w-full max-w-[410px] rounded-lg"
+            />
+
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="mb-1 font-mono text-[11px] text-muted">
@@ -46,10 +55,12 @@ export default function Projects() {
                   {p.tag}
                 </p>
               </div>
-              <ArrowUpRight
-                size={20}
-                className="shrink-0 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-              />
+              {p.repo && (
+                <ArrowUpRight
+                  size={20}
+                  className="shrink-0 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                />
+              )}
             </div>
 
             <p className="mt-4 text-sm leading-relaxed text-muted">

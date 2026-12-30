@@ -8,8 +8,8 @@ import {
 
 export const profile = {
   name: "Nacef Moula",
-  title: "Cloud & DevOps Engineering Student @ ESPRIT",
-  bio: "I architect scalable, containerized infrastructure and automate the deployment pipelines that ship it — turning manual ops into reproducible, self-healing systems.",
+  title: "Cloud, DevOps and full-stack development",
+  bio: "Final-year software engineering student at ESPRIT, Tunisia. I am building Janus as my graduation project, and I am open to freelance work.",
   email: "nacefmoula@outlook.com",
   phone: "+216 29 899 834",
   location: "Tunisia",
@@ -25,21 +25,16 @@ export const navItems = [
   { id: "contact", label: "Contact" },
 ] as const;
 
-export const aboutText = `I'm a 4th-year Software Engineering student at ESPRIT, specializing in Cloud
-Computing & DevOps. My focus is the layer most people never see: the cloud
-infrastructure, CI/CD pipelines, and system administration that keep modern
-applications reliable and fast.
+export const aboutText = `I am in my final year of software engineering at ESPRIT, specializing in cloud
+computing and DevOps. My graduation project is Janus, a ticketing platform for
+a public transport network.
 
-I'm most at home in a Linux terminal — provisioning servers, writing
-Infrastructure as Code, and wiring up GitHub Actions so a git push becomes a
-production deployment without anyone touching a console. I containerize
-services with Docker, orchestrate them on Kubernetes, and obsess over the
-details that decide whether a system stays up at 3 a.m.
+I build applications end to end: the API, the website, the mobile app, and the
+delivery chain that tests and releases them. I also set up what they run on:
+servers described in code, containers, monitoring and backups.
 
-What drives me is optimization: squeezing latency out of a request path,
-hardening an attack surface, and making sure security is designed in rather
-than bolted on. I'm seeking a summer internship in DevOps, Cloud, or Backend
-Engineering where I can help build infrastructure that scales.`;
+I am open to freelance work, remotely, in English or French. Write to me with a
+few lines about what you need.`;
 
 export interface SkillGroup {
   label: string;
@@ -53,13 +48,13 @@ export const skillGroups: SkillGroup[] = [
     label: "Orchestration & Containers",
     command: "ORCHESTRATION",
     icon: Boxes,
-    skills: ["Kubernetes", "Docker", "Docker Compose"],
+    skills: ["Kubernetes", "Nomad", "Docker", "Docker Compose"],
   },
   {
     label: "Infrastructure & Config",
     command: "INFRA_AS_CODE",
     icon: Server,
-    skills: ["Terraform", "Ansible", "OpenStack (Heat)"],
+    skills: ["Terraform", "Ansible", "Vault", "Consul", "OpenStack (Heat)"],
   },
   {
     label: "CI/CD & Automation",
@@ -74,10 +69,10 @@ export const skillGroups: SkillGroup[] = [
     skills: ["Linux (Ubuntu)", "Microsoft Azure", "Cloudflare"],
   },
   {
-    label: "Backend & Other",
+    label: "Applications",
     command: "STACK",
     icon: Server,
-    skills: ["Spring Boot", "Angular", "Kafka", "Redis", "Keycloak"],
+    skills: ["Spring Boot", "NestJS", ".NET", "Angular", "React", "Flutter", "PostgreSQL", "Kafka"],
   },
 ];
 
@@ -88,80 +83,99 @@ export interface Project {
   description: string;
   challenge: string;
   solution: string;
+  /** Card shown above the text, in /public/projects. */
+  image: string;
   stack: string[];
-  repo: string;
+  /** Missing when the code is not public. */
+  repo?: string;
   featured?: boolean;
 }
 
 export const projects: Project[] = [
   {
-    name: "InterviewPrep TN",
-    tag: "Hybrid-Cloud Capstone · Microservices",
-    year: "2025 – 2026",
+    name: "Janus",
+    tag: "Graduation project",
+    year: "2026",
+    image: "janus.svg",
     description:
-      "A production-grade platform that helps Tunisian graduates rehearse technical interviews — AI mock interviews, voice-graded quizzes, and ML-personalized training paths.",
+      "Ticketing for a public transport network: contactless cards, passes sold at the counter, ticket checks and accounting. The demo covers Greater Tunis: metro, TGM and buses.",
     challenge:
-      "Run a 7-service Spring Boot system plus GPU-hungry AI workloads cost-effectively, with production-grade auth and a fully automated, security-scanned delivery path.",
+      "Keep checking tickets when the network is down, and make every sale impossible to change without a trace.",
     solution:
-      "Designed a deliberate hybrid topology: Spring services, Keycloak and data stores on an OpenStack-hosted Kubernetes cluster (provisioned via Heat + Ansible), AI services on Azure Container Apps with scale-to-zero GPU, and the Angular SPA on Vercel's CDN. GitHub Actions builds every image and gates merges with CodeQL, Gitleaks, Trivy and kube-linter.",
-    stack: [
-      "Kubernetes",
-      "OpenStack",
-      "Ansible",
-      "Azure",
-      "Spring Boot",
-      "Angular",
-      "Kafka",
-      "Redis",
-      "Keycloak",
-      "PostgreSQL",
-      "GitHub Actions",
-    ],
-    repo: "https://github.com/nacefmoula/interviewprep-tn",
+      "Terminals apply the rules on their own and send their data later. Each sale is signed and chained to the previous one. More than 2,300 automated tests, mutual TLS for terminals and signed releases. The card hardware is simulated; the API, database and certificates are real.",
+    stack: [".NET 10", "Angular", "PostgreSQL", "Flutter", "Docker", "Prometheus", "GitHub Actions"],
+    repo: "https://github.com/nacefmoula/janus-rfid-platform",
     featured: true,
+  },
+  {
+    name: "Convoi",
+    tag: "Freight management, built for a trucking company",
+    year: "2026",
+    image: "convoi.svg",
+    description:
+      "One place to run a trucking company: transports, live map, drivers, trucks, delivery notes, quotes and invoices, with an Android app for drivers.",
+    challenge:
+      "Give the office a live view of each truck while respecting drivers, who are followed only while on duty and must reach help even without a network.",
+    solution:
+      "A NestJS API with rights checked on every route, a React website for the office and a Flutter app that keeps its data on the phone and sends it when the network returns. Every change is written to an audit log.",
+    stack: ["NestJS", "React", "Flutter", "PostgreSQL", "Prisma", "Docker", "GitHub Actions"],
+    featured: true,
+  },
+  {
+    name: "Cloud Platform Nomad Lab",
+    tag: "Infrastructure",
+    year: "2026",
+    image: "nomad-lab.svg",
+    description:
+      "A private cloud on seven virtual machines, created from code and without any cloud provider.",
+    challenge:
+      "Run applications, databases, secrets and monitoring on local machines, and be able to rebuild all of it.",
+    solution:
+      "Terraform creates the machines, Ansible configures them and Nomad runs the applications. A three-node control plane is kept apart from the machines that run the applications. Vault holds the secrets, and Grafana shows metrics and logs.",
+    stack: ["Nomad", "Consul", "Vault", "Terraform", "Ansible", "Traefik", "Grafana"],
+    repo: "https://github.com/nacefmoula/cloud-platform-nomad-lab",
+    featured: true,
+  },
+  {
+    name: "InterviewPrep TN",
+    tag: "Team project of five, cloud specialization",
+    year: "2025 – 2026",
+    image: "interviewprep.svg",
+    description:
+      "Practice for technical interviews: spoken mock interviews, graded quizzes and training paths.",
+    challenge:
+      "Run seven services plus AI workloads at a reasonable cost, with one sign-on for everything.",
+    solution:
+      "Seven Spring Boot services and one Python AI service behind Keycloak. The deployment is scripted for Kubernetes on OpenStack, with the AI services on Azure. GitHub Actions tests the code and scans it for secrets and known flaws.",
+    stack: ["Spring Boot", "Angular", "Kafka", "Keycloak", "Kubernetes", "OpenStack", "Azure"],
+    repo: "https://github.com/nacefmoula/interviewprep-tn",
   },
   {
     name: "Takwira",
-    tag: "Azure Cloud Deployment · Real-Time Platform",
+    tag: "Internship project",
     year: "2025",
+    image: "takwira.svg",
     description:
-      "A football match-making platform — find players, organize matches, build teams, and get AI-powered lineup suggestions. Built end-to-end during my internship at 9antra.tn.",
+      "Find players, build teams, organize football matches and chat in real time.",
     challenge:
-      "Take a real-time Angular + Spring Boot application from local development to a secure, portable cloud deployment without rebuilding images per environment.",
+      "Take the application from a laptop to the cloud without rebuilding it for each environment.",
     solution:
-      "Adopted a security-first network design where only the frontend is publicly reachable over HTTPS while the backend, AI service and database stay on isolated private networks. Packaged everything with Docker Compose, kept it 12-factor so identical images run locally, on a kind/AKS Kubernetes cluster, and on Azure Container Apps with managed Cosmos DB; CI/CD publishes SHA-tagged images to GHCR for traceable rollbacks.",
-    stack: [
-      "Docker",
-      "Kubernetes",
-      "Azure",
-      "Spring Boot",
-      "Angular",
-      "MongoDB / Cosmos DB",
-      "WebSocket",
-      "GitHub Actions",
-    ],
+      "The same images run locally, on Kubernetes and on Azure Container Apps. Only the website is reachable from outside; the API and the database stay on a private network.",
+    stack: ["Spring Boot", "Angular", "MongoDB", "WebSocket", "Docker", "Azure"],
     repo: "https://github.com/nacefmoula/takwira-app",
-    featured: true,
   },
   {
     name: "Internship Hunter",
-    tag: "Automation Pipeline · Reliability Engineering",
-    year: "2025",
+    tag: "Command-line tool",
+    year: "2026",
+    image: "internship-hunter.svg",
     description:
-      "A CLI tool that automates the internship hunt: it aggregates 9 job boards, deduplicates, ranks matches against a profile, and drafts tailored cover letters — never auto-submitting.",
+      "Reads eight job sources, removes duplicates, ranks the offers against a profile and drafts a cover letter. It never applies on its own.",
     challenge:
-      "Scrape unreliable third-party sources on a schedule, unattended, without ever clobbering the user's own application state or getting the scraper blocked.",
+      "Read unreliable sites every day without losing your own notes or getting blocked.",
     solution:
-      "Built a modular fetch → dedupe → score → rank → draft pipeline with fail-soft source adapters, idempotent SQLite upserts that preserve user-owned data, and polite scraping (robots.txt, rate limiting, bot-challenge detection). Runs unattended via systemd timers or cron in --no-input mode, covered by 82 offline tests and fully Ruff-linted.",
-    stack: [
-      "Python",
-      "asyncio / httpx",
-      "SQLite",
-      "systemd / cron",
-      "Pytest",
-      "Ruff",
-      "LLM",
-    ],
+      "One broken source never stops the others, requests are spaced out, and your notes are kept from one run to the next. 82 tests, all runnable offline.",
+    stack: ["Python", "asyncio", "SQLite", "Pytest"],
     repo: "https://github.com/nacefmoula/internship-hunter",
   },
 ];
@@ -192,7 +206,7 @@ export const experience: ExperienceItem[] = [
     org: "ESPRIT — Private Higher School of Engineering and Technology",
     period: "Sep 2022 – Present",
     points: [
-      "Specializing in Cloud Computing & DevOps in the 4th engineering year.",
+      "Specializing in Cloud Computing & DevOps in the final engineering year, with Janus as graduation project.",
       "Coursework and projects spanning IaC, Kubernetes, CI/CD, microservices, and system administration.",
     ],
     tech: ["Kubernetes", "Ansible", "OpenStack", "Linux", "CI/CD"],

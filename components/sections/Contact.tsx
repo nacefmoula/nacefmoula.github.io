@@ -8,10 +8,9 @@ export default function Contact() {
       <div className="space-y-6">
         <p className="leading-relaxed text-muted">
           <span className="font-mono text-accent">{">"} </span>
-          I&apos;m looking for a{" "}
-          <span className="text-soft">summer internship</span> in DevOps,
-          Cloud, or Backend Engineering. Inbox is open — let&apos;s talk
-          infrastructure.
+          I&apos;m open to{" "}
+          <span className="text-soft">freelance work</span>, remotely, in
+          English or French. Tell me in a few lines what you need.
         </p>
 
         <ul className="space-y-3 font-mono text-sm">
@@ -47,7 +46,7 @@ export default function Contact() {
 
         <p className="border-t border-line pt-6 font-mono text-[11px] text-muted">
           Built with Next.js, Tailwind CSS &amp; Framer Motion · Deployed on
-          Vercel · {new Date().getFullYear()}
+          GitHub Pages · {new Date().getFullYear()}
         </p>
       </div>
     </TerminalWindow>
