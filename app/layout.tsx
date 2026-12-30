@@ -1,51 +1,30 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource/overpass/latin-400.css";
+import "@fontsource/overpass/latin-600.css";
+import "@fontsource/overpass/latin-900.css";
 import { profile } from "@/lib/data";
 import "./globals.css";
 
+const title = `${profile.name}, ${profile.title}`;
+
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.title}`,
+  metadataBase: new URL("https://nacefmoula.github.io"),
+  title,
   description: profile.bio,
   authors: [{ name: profile.name }],
-  keywords: [
-    "DevOps",
-    "Cloud Engineering",
-    "Kubernetes",
-    "Docker",
-    "Terraform",
-    "Ansible",
-    "CI/CD",
-    "Nacef Moula",
-  ],
-  openGraph: {
-    title: `${profile.name} — ${profile.title}`,
-    description: profile.bio,
-    type: "website",
-  },
+  openGraph: { title, description: profile.bio, type: "website", url: "/" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0e14",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c1322" },
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body>{children}</body>
     </html>
   );
